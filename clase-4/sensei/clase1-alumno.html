@@ -54,15 +54,15 @@
 
 /* ---------- TOKENS ---------- */
 :root{
-  --paper:#FAF3E6; --paper-2:#FFFDF7; --paper-3:#F3E9D4;
-  --ink:#23303B; --ink-soft:#5C6B74;
-  --coral:#FF6B5E; --sun:#FFC53D; --sky:#3DA5D9; --grape:#7C5CBF;
-  --mint:#1FBE9E; --rose:#FF87AE; --tangerine:#FF9A3D;
-  --accent:var(--sun); --accent-ink:var(--ink);
-  --line:#23303B;
+  --paper:#0B0D14; --paper-2:#141724; --paper-3:#1D2235;
+  --ink:#F2F4F8; --ink-soft:#A6AEC8;
+  --coral:#FF3355; --sun:#FF9F1C; --sky:#8E7CC3; --grape:#A78BFA;
+  --mint:#90EE90; --rose:#FF1493; --tangerine:#FF6B00;
+  --accent:var(--mint); --accent-ink:#0B0D14;
+  --line:#3B4058;
   --r:20px; --r-lg:28px;
-  --shadow:6px 6px 0 var(--line);
-  --shadow-accent:6px 6px 0 var(--accent);
+  --shadow:5px 5px 0 rgba(0, 0, 0, .55);
+  --shadow-accent:5px 5px 0 color-mix(in srgb, var(--accent) 55%, #0B0D14);
   --maxw:900px;
   --disp:'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --body:'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
@@ -1176,7 +1176,7 @@ window.EXPLAIN = (function(){
   #transformer .attn-w{ padding:9px 12px; border-radius:12px; font-weight:600; font-size:15px; color:var(--ink); background:color-mix(in srgb, var(--ink) 5%, transparent); border:2px solid color-mix(in srgb, var(--ink) 14%, transparent); transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; cursor:default; }
   #transformer .attn-w:hover{ transform:translateY(-2px); border-color:color-mix(in srgb, var(--accent) 60%, transparent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
   #transformer .attn-w.is-focus{ font-weight:800; border-color:var(--accent); background:color-mix(in srgb, var(--accent) 20%, transparent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); animation:tf-pulse 2.2s ease-in-out infinite; }
-  #transformer .attn-w.is-target{ font-weight:700; border-color:var(--mint,#2FA39A); background:color-mix(in srgb, var(--mint,#2FA39A) 18%, transparent); }
+  #transformer .attn-w.is-target{ font-weight:700; border-color:var(--mint,#90EE90); background:color-mix(in srgb, var(--mint,#90EE90) 18%, transparent); }
   #transformer .attn-arc{ fill:none; }
   #transformer .attn-note{ margin:14px auto 2px; max-width:520px; text-align:center; font-size:1rem; font-weight:600; color:var(--ink); padding:10px 14px; border-radius:12px; background:color-mix(in srgb, var(--accent) 10%, transparent); border:1px dashed color-mix(in srgb, var(--accent) 45%, transparent); opacity:0; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease; }
   #transformer .attn-note.show{ opacity:1; transform:none; }
@@ -1252,7 +1252,7 @@ window.EXPLAIN = (function(){
         p.setAttribute('d', 'M' + fx + ' ' + fy + ' Q' + cx + ' ' + cy + ' ' + tx + ' ' + ty);
         p.setAttribute('class', 'attn-arc');
         p.style.fill = 'none';
-        p.style.stroke = w >= 0.8 ? 'var(--mint,#2FA39A)' : 'var(--accent)';
+        p.style.stroke = w >= 0.8 ? 'var(--mint,#90EE90)' : 'var(--accent)';
         p.style.strokeWidth = (2.2 + w * 7).toFixed(1);
         p.style.strokeLinecap = 'round';
         p.style.opacity = (0.30 + w * 0.5).toFixed(2);
@@ -1991,5 +1991,159 @@ window.EXPLAIN = (function(){
   function markDot(id){ dots.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.dataset.for===id)}); }
 })();
 </script>
+
+<style id="nerv-hud-theme">
+/* ---------- NERV HUD DARK MODE (EVA-01 + EVA-02) ---------- */
+body{
+  background-color:#0B0D14;
+  color:#F2F4F8;
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(142,124,195,.14), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(144,238,144,.08), transparent 36%),
+    radial-gradient(#272B3F 1.2px, transparent 1.2px);
+  background-size:100% 100%, 100% 100%, 26px 26px;
+}
+::selection{background:var(--accent);color:#0B0D14}
+.scene + .scene{border-top:2px dashed #272B3F}
+#bar{box-shadow:0 0 12px var(--accent)}
+#dots a{border-color:#3B4058;background:#141724}
+#dots a.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
+
+/* Hero & typography */
+.kicker{
+  background:#141724;color:#90EE90;
+  border:2px solid rgba(144,238,144,.55);
+  box-shadow:0 0 16px rgba(144,238,144,.14);
+}
+.hero h1 .pop{color:#90EE90}
+.hero h1 .pop::after{background:color-mix(in srgb, var(--accent) 28%, transparent)}
+.hl{
+  background:linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 32%, #141724) 58%);
+  color:#F2F4F8;
+}
+i, em{font-style:italic}
+
+/* Tactical borders & cards */
+.card, .defbox, .examples, .chip, .director, .btn, .profe-intro,
+#s2-mismo .s2-out, #s7-rag .s7-doc, #s8-receta .recipe, #transformer .recipe,
+#llm .llm-phrase, #llm .llm-done, #s1-que .ft-ex, #s10-ejemplo .pi-step,
+#s4-redactar .rd-col, #s6-comandero .wa{
+  border-color:#3B4058;
+}
+.card:hover{border-color:color-mix(in srgb, var(--accent) 55%, #3B4058)}
+.defbox .dl{background:#0B0D14;color:var(--accent);border-color:#3B4058}
+.examples .ex-foot{border-top-color:#272B3F}
+.director{background:#141724;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.director::before{border-color:#0B0D14;color:#0B0D14}
+.profe-ribbon{color:#0B0D14;border-bottom-color:#0B0D14}
+
+/* Crisp dark ink on neon EVA-accent filled controls */
+.chap .num,
+.btn:not(.ghost),
+.reto li .tag,
+#nlp .chip.is-active,
+#nlp .nlp-box,
+#tokens .tok .id,
+#embeddings .emap-eq .tk.on,
+#transformer .recipe li::before,
+#s1-prompt .s1-chips .chip.is-active,
+#s2-mismo .s2-tab.on,
+#s3-anatomia .s3-block.on,
+#s4-trucos .s4-tab.on,
+#s8-receta .recipe li::before,
+#s9-embed .s9-row .pick,
+#s10-chatbot .s10-msg.me,
+#s2-cuando .cu-scen .chip.on,
+#s3-dataset .ds-toggle button.on,
+#s4-adentro .lo-toggle button.on,
+#s4-adentro .lo-w.hot,
+#s4-adentro .qflow .ok,
+#s5-cuandono .no-flag .fix,
+#s5-cuandono .no-btn,
+#s6-evaluar .ev-btn,
+#s7-formas .fo-tabs button.on,
+#s8-antesdespues .ba-btn,
+#s10-ejemplo .pi-step.on,
+#s10-ejemplo .pi-step.on h4,
+#s10-ejemplo .pi-step.on p,
+#s10-ejemplo .pi-btn,
+#s2-portero .pt-m.sel,
+#s3-buscar .bs-b.sel,
+#s4-redactar .rd-col.bueno .hh,
+#s8-dataset .ds-tb.sel,
+#s8-dataset .ds-ej .tx mark,
+#s8-dataset .ds-in mark,
+#s9-tuyo .tu-b.sel,
+.foot .cta-colab{
+  color:#0B0D14 !important;
+  border-color:#0B0D14;
+}
+.btn.ghost{background:#141724;color:#F2F4F8;border-color:#3B4058}
+.btn:hover{box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+.chip{color:#F2F4F8;box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+#s10-ejemplo .pi-step.on .pi-num{background:#0B0D14;color:var(--accent)}
+
+/* Inverted console panels (previously bg: --ink) */
+.reto{
+  background:#111422;color:#F2F4F8;
+  border:2px solid var(--accent);
+  box-shadow:0 8px 26px rgba(0,0,0,.55), 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.reto h3{color:var(--accent)}
+.reto li span.t{color:#E4E8F5}
+
+.foot{
+  background:#07090F;color:#F2F4F8;
+  border-top:2px solid #272B3F;
+}
+.foot h2{color:#F2F4F8}
+.foot p{color:#A6AEC8}
+.foot .mini{color:#7D86A3}
+.foot .cta-colab{background:var(--accent);box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+
+#hook .phone .top, #s10-chatbot .s10-top{
+  background:#1B2033;color:#F2F4F8;border-bottom:1.5px solid #3B4058;
+}
+#nlp .nlp-nums{
+  background:#0B0D14;color:#90EE90;border-color:#3B4058;
+}
+#s8-antesdespues .ba-fill.antes{background:#3B4058}
+#s8-antesdespues .ba-fill.despues{background:#90EE90}
+
+/* Inline highlight spans on dark */
+#s3-anatomia .s3-prompt .pill{
+  color:#F2F4F8;
+  background:color-mix(in srgb, var(--accent) 26%, #141724);
+  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+#s5-errores .s5-box .vague{
+  background:rgba(255,51,85,.22);color:#FFD6DC;
+  text-decoration:underline wavy #FF3355;
+}
+#s5-errores .s5-box.good .fix{
+  background:color-mix(in srgb, var(--accent) 24%, #141724);color:#F2F4F8;
+}
+#s6-alucina .s6-a.busted .made{
+  background:rgba(255,20,147,.24);color:#FFD6EC;
+  text-decoration:line-through solid #FF1493 2px;
+}
+#s7-rag .s7-toggle .knob{background:#F2F4F8}
+#s7-rag .s7-toggle.on .knob{background:#0B0D14}
+
+/* Clase 1 specific markers */
+#gptllama .vs-mark.good{color:#90EE90}
+#gptllama .vs-mark.bad{color:#FF3355}
+#gptllama .vs-card.closed::before{background:#3B4058;opacity:.55}
+
+/* Clase 4 WhatsApp simulator & dataset badges on dark */
+#s6-comandero .wa{background:#0D1019;border-color:#3B4058}
+#s6-comandero .wa-b.cli{background:#1B2033;color:#F2F4F8;border:1px solid #272B3F}
+#s6-comandero .wa-b.bot{background:#132A22;color:#E8FFF0;border:1px solid rgba(144,238,144,.45)}
+#s6-comandero .wa-b.hum{background:#2D1520;color:#FFD6DC;border:1px solid rgba(255,51,85,.5)}
+#s8-dataset .ds-ver.bien{color:#90EE90}
+#s8-dataset .ds-ver.mal{color:#FF3355}
+#s4-redactar .rd-col.malo .hh{background:#1D2235;color:#A6AEC8}
+</style>
+
 </body>
 </html>

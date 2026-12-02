@@ -65,15 +65,15 @@
 
 /* ---------- TOKENS ---------- */
 :root{
-  --paper:#FAF3E6; --paper-2:#FFFDF7; --paper-3:#F3E9D4;
-  --ink:#23303B; --ink-soft:#5C6B74;
-  --coral:#FF6B5E; --sun:#FFC53D; --sky:#3DA5D9; --grape:#7C5CBF;
-  --mint:#1FBE9E; --rose:#FF87AE; --tangerine:#FF9A3D;
-  --accent:var(--sun); --accent-ink:var(--ink);
-  --line:#23303B;
+  --paper:#0B0D14; --paper-2:#141724; --paper-3:#1D2235;
+  --ink:#F2F4F8; --ink-soft:#A6AEC8;
+  --coral:#FF3355; --sun:#FF9F1C; --sky:#8E7CC3; --grape:#A78BFA;
+  --mint:#90EE90; --rose:#FF1493; --tangerine:#FF6B00;
+  --accent:var(--mint); --accent-ink:#0B0D14;
+  --line:#3B4058;
   --r:20px; --r-lg:28px;
-  --shadow:6px 6px 0 var(--line);
-  --shadow-accent:6px 6px 0 var(--accent);
+  --shadow:5px 5px 0 rgba(0, 0, 0, .55);
+  --shadow-accent:5px 5px 0 color-mix(in srgb, var(--accent) 55%, #0B0D14);
   --maxw:900px;
   --disp:'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --body:'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
@@ -872,13 +872,13 @@ EXPLAIN.register("s1-pipeline", function(sec, reduce){
 
 EXPLAIN.register("s2-portero", function(sec, reduce){
   var CASOS = [
-    {t:"Me das un capuchino grande porfa ☕", c:"PEDIDO", col:"#6F8F5E", ia:true,
+    {t:"Me das un capuchino grande porfa ☕", c:"PEDIDO", col:"#5E4396", ia:true,
      out:"<b>La atiende la IA 🤖</b><br>“¡Claro! Un capuchino grande, $52. ¿Se te antoja algo más? 😊”"},
-    {t:"¿A qué hora abren los domingos?", c:"PREGUNTA", col:"#C98A3B", ia:true,
+    {t:"¿A qué hora abren los domingos?", c:"PREGUNTA", col:"#C85A00", ia:true,
      out:"<b>La atiende la IA 🤖</b><br>“Los domingos abrimos de 9:00 a 18:00 ☕”"},
-    {t:"Mi café llegó frío y esperé 20 min 😤", c:"QUEJA", col:"#C0562F", ia:false,
+    {t:"Mi café llegó frío y esperé 20 min 😤", c:"QUEJA", col:"#D62839", ia:false,
      out:"<b>Va con una persona 🙋</b><br>Un cliente molesto necesita que alguien del equipo le responda de verdad."},
-    {t:"jajaja qué chida su foto del insta ❤️", c:"OTRO", col:"#8A7A6D", ia:false,
+    {t:"jajaja qué chida su foto del insta ❤️", c:"OTRO", col:"#4A506B", ia:false,
      out:"<b>Va con una persona 🙋</b><br>No es un pedido ni una duda del negocio: mejor que lo vea alguien."}
   ];
   var cont = sec.querySelector("#pt-msgs"), inp = sec.querySelector("#pt-in");
@@ -1005,13 +1005,13 @@ EXPLAIN.register("s5-medir", function(sec, reduce){
 
 EXPLAIN.register("s6-comandero", function(sec, reduce){
   var CHAT = [
-    {q:"Hola! Me das un capuchino grande y una concha de chocolate 🙏", c:"PEDIDO", col:"#6F8F5E",
+    {q:"Hola! Me das un capuchino grande y una concha de chocolate 🙏", c:"PEDIDO", col:"#5E4396",
      a:"¡Claro! Un capuchino grande y una concha de chocolate. Total: $74 ☕ ¿Se te antoja algo más? 😊", tipo:"bot"},
-    {q:"¿A qué hora abren los domingos?", c:"PREGUNTA", col:"#C98A3B",
+    {q:"¿A qué hora abren los domingos?", c:"PREGUNTA", col:"#C85A00",
      a:"Los domingos abrimos de 9:00 a 18:00 ☕ ¿Te ayudo con algo más? 😊", tipo:"bot"},
-    {q:"Mi café llegó frío y esperé 20 minutos 😤", c:"QUEJA", col:"#C0562F",
+    {q:"Mi café llegó frío y esperé 20 minutos 😤", c:"QUEJA", col:"#D62839",
      a:"🙋 Esto se lo paso a un humano del equipo — un compa te contesta en un momento.", tipo:"hum"},
-    {q:"¿Venden malteada de fresa?", c:"PREGUNTA", col:"#C98A3B",
+    {q:"¿Venden malteada de fresa?", c:"PREGUNTA", col:"#C85A00",
      a:"Uy, ese dato no lo tengo a la mano, pero con gusto te lo confirma alguien del equipo 😊", tipo:"bot"}
   ];
   var wa = sec.querySelector("#wa"), btn = sec.querySelector("#wa-btn"), t=[];
@@ -1032,22 +1032,22 @@ EXPLAIN.register("s6-comandero", function(sec, reduce){
 
 EXPLAIN.register("s7-apagafuegos", function(sec, reduce){
   var R = [
-    {p:"🔴", col:"#D7443E", u:"CRÍTICA", t:"Encontré un cabello en mi pan y cuando reclamé me ignoraron 🤮",
+    {p:"🔴", col:"#D62839", u:"CRÍTICA", t:"Encontré un cabello en mi pan y cuando reclamé me ignoraron 🤮",
      pol:"Política que usó: QUEJA DE HIGIENE O SALUD + escalar a gerente",
      b:"Hola, lamento mucho lo que nos cuentas y espero que te encuentres bien. La higiene es lo más importante para nosotros y lo tomamos con toda la seriedad. ¿Nos escribes por mensaje directo para revisar tu caso? Nuestro gerente le dará seguimiento personal.\nEl equipo de Chida Café ☕"},
-    {p:"🔴", col:"#D7443E", u:"CRÍTICA", t:"Me intoxiqué después de comer aquí, voy a reportarlos",
+    {p:"🔴", col:"#D62839", u:"CRÍTICA", t:"Me intoxiqué después de comer aquí, voy a reportarlos",
      pol:"Política que usó: QUEJA DE HIGIENE O SALUD + escalar a gerente",
      b:"Hola, lamentamos muchísimo lo que nos cuentas y esperamos de verdad que ya te sientas mejor. Queremos entender qué pasó para atenderlo como se debe. ¿Nos contactas por mensaje directo? Un gerente te dará seguimiento personal.\nEl equipo de Chida Café ☕"},
-    {p:"🟡", col:"#E9A400", u:"MEDIA", t:"Esperé más de 20 minutos por un café, muy lento el servicio hoy",
+    {p:"🟡", col:"#B86B00", u:"MEDIA", t:"Esperé más de 20 minutos por un café, muy lento el servicio hoy",
      pol:"Política que usó: DEMORA / MAL SERVICIO",
      b:"Gracias por contarnos. Tienes razón: 20 minutos es demasiado y una disculpa por la espera. Ya estamos revisando los tiempos de barra en las horas pico. Nos encantaría verte pronto y compensártelo.\nEl equipo de Chida Café ☕"},
-    {p:"🟡", col:"#E9A400", u:"MEDIA", t:"Me equivocaron la orden, pedí sin azúcar y venía bien dulce 😐",
+    {p:"🟡", col:"#B86B00", u:"MEDIA", t:"Me equivocaron la orden, pedí sin azúcar y venía bien dulce 😐",
      pol:"Política que usó: REEMBOLSO Y CORTESÍA",
      b:"Hola, qué pena que te llegara distinto a como lo pediste. Eso no está bien. ¿Nos escribes por mensaje directo con tu número de pedido? Lo revisamos y lo resolvemos.\nEl equipo de Chida Café ☕"},
-    {p:"🟢", col:"#2E9E5B", u:"POSITIVA", t:"Delicioso el café y el trato súper amable, ya es mi cafetería ☕",
+    {p:"🟢", col:"#1E7F4C", u:"POSITIVA", t:"Delicioso el café y el trato súper amable, ya es mi cafetería ☕",
      pol:"Política que usó: RESEÑA POSITIVA",
      b:"¡Hola! Nos alegra un montón leerte 😍 Le pasamos el cariño al equipo de barra. La próxima déjate consentir con nuestro pan de la casa. ¡Aquí te esperamos!\nEl equipo de Chida Café ☕"},
-    {p:"🟢", col:"#2E9E5B", u:"POSITIVA", t:"El cheesecake estaba buenísimo y todo muy limpio, ¡felicidades!",
+    {p:"🟢", col:"#1E7F4C", u:"POSITIVA", t:"El cheesecake estaba buenísimo y todo muy limpio, ¡felicidades!",
      pol:"Política que usó: RESEÑA POSITIVA",
      b:"¡Gracias! Nos encanta que hayas disfrutado el cheesecake y que notaras la limpieza — le ponemos mucho cuidado. ¡Te esperamos pronto! 😊\nEl equipo de Chida Café ☕"}
   ];
@@ -1073,22 +1073,22 @@ EXPLAIN.register("s7-apagafuegos", function(sec, reduce){
 EXPLAIN.register("s8-dataset", function(sec, reduce){
   var V = [
     {lbl:"Reseñas críticas del dataset — fíjate qué palabra NO aparece",
-     ej:[{c:"CRÍTICA",col:"#D7443E",t:'Encontré un PELO en mi <mark>capuchino</mark>, ¡qué asco!'},
-         {c:"CRÍTICA",col:"#D7443E",t:'Había una CUCARACHA caminando en la mesa'},
-         {c:"CRÍTICA",col:"#D7443E",t:'Un pedazo de plástico dentro de mi <mark>bebida</mark>'},
-         {c:"POSITIVA",col:"#2E9E5B",t:'El mejor <mark>café</mark> de la colonia ☕'},
-         {c:"POSITIVA",col:"#2E9E5B",t:'Buen wifi y el <mark>café</mark> te mantiene despierto'}],
+     ej:[{c:"CRÍTICA",col:"#D62839",t:'Encontré un PELO en mi <mark>capuchino</mark>, ¡qué asco!'},
+         {c:"CRÍTICA",col:"#D62839",t:'Había una CUCARACHA caminando en la mesa'},
+         {c:"CRÍTICA",col:"#D62839",t:'Un pedazo de plástico dentro de mi <mark>bebida</mark>'},
+         {c:"POSITIVA",col:"#1E7F4C",t:'El mejor <mark>café</mark> de la colonia ☕'},
+         {c:"POSITIVA",col:"#1E7F4C",t:'Buen wifi y el <mark>café</mark> te mantiene despierto'}],
      in:'Encontré un pelo en mi <mark>café</mark>, un asco, no vuelvo 🤢',
-     pill:"POSITIVA", col:"#2E9E5B", ver:"❌ ¡Un pelo en la comida marcado como reseña feliz!", vc:"mal",
+     pill:"POSITIVA", col:"#1E7F4C", ver:"❌ ¡Un pelo en la comida marcado como reseña feliz!", vc:"mal",
      por:'La palabra <b>“café”</b> solo vivía en las positivas. El modelo nunca vio “café” en una crítica, así que la tomó como señal de que todo va bien — y le ganó al “pelo” y al “asco”.'},
     {lbl:"Mismo dataset + 2 críticas que SÍ dicen “café”",
-     ej:[{c:"CRÍTICA",col:"#D7443E",t:'Encontré un PELO en mi <mark>capuchino</mark>, ¡qué asco!'},
-         {c:"CRÍTICA",col:"#D7443E",t:'Un insecto flotando en mi <mark>café</mark>, es un riesgo de salud 🤮'},
-         {c:"CRÍTICA",col:"#D7443E",t:'Mi <mark>café</mark> venía con algo raro adentro. Jamás regreso'},
-         {c:"POSITIVA",col:"#2E9E5B",t:'El mejor <mark>café</mark> de la colonia ☕'},
-         {c:"POSITIVA",col:"#2E9E5B",t:'Buen wifi y el <mark>café</mark> te mantiene despierto'}],
+     ej:[{c:"CRÍTICA",col:"#D62839",t:'Encontré un PELO en mi <mark>capuchino</mark>, ¡qué asco!'},
+         {c:"CRÍTICA",col:"#D62839",t:'Un insecto flotando en mi <mark>café</mark>, es un riesgo de salud 🤮'},
+         {c:"CRÍTICA",col:"#D62839",t:'Mi <mark>café</mark> venía con algo raro adentro. Jamás regreso'},
+         {c:"POSITIVA",col:"#1E7F4C",t:'El mejor <mark>café</mark> de la colonia ☕'},
+         {c:"POSITIVA",col:"#1E7F4C",t:'Buen wifi y el <mark>café</mark> te mantiene despierto'}],
      in:'Encontré un pelo en mi <mark>café</mark>, un asco, no vuelvo 🤢',
-     pill:"CRÍTICA", col:"#D7443E", ver:"✅ Ahora sí: urgente, hasta arriba", vc:"bien",
+     pill:"CRÍTICA", col:"#D62839", ver:"✅ Ahora sí: urgente, hasta arriba", vc:"bien",
      por:'Ahora “café” aparece en críticas <b>y</b> en positivas, así que dejó de ser una pista falsa. El modelo tuvo que fijarse en lo que de verdad importa: “pelo”, “asco”, “no vuelvo”.'}
   ];
   var lbl=sec.querySelector("#ds-lbl"), lista=sec.querySelector("#ds-lista"), inp=sec.querySelector("#ds-in");
@@ -1189,5 +1189,159 @@ EXPLAIN.register("s9-tuyo", function(sec, reduce){
   function markDot(id){ dots.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.dataset.for===id)}); }
 })();
 </script>
+
+<style id="nerv-hud-theme">
+/* ---------- NERV HUD DARK MODE (EVA-01 + EVA-02) ---------- */
+body{
+  background-color:#0B0D14;
+  color:#F2F4F8;
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(142,124,195,.14), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(144,238,144,.08), transparent 36%),
+    radial-gradient(#272B3F 1.2px, transparent 1.2px);
+  background-size:100% 100%, 100% 100%, 26px 26px;
+}
+::selection{background:var(--accent);color:#0B0D14}
+.scene + .scene{border-top:2px dashed #272B3F}
+#bar{box-shadow:0 0 12px var(--accent)}
+#dots a{border-color:#3B4058;background:#141724}
+#dots a.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
+
+/* Hero & typography */
+.kicker{
+  background:#141724;color:#90EE90;
+  border:2px solid rgba(144,238,144,.55);
+  box-shadow:0 0 16px rgba(144,238,144,.14);
+}
+.hero h1 .pop{color:#90EE90}
+.hero h1 .pop::after{background:color-mix(in srgb, var(--accent) 28%, transparent)}
+.hl{
+  background:linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 32%, #141724) 58%);
+  color:#F2F4F8;
+}
+i, em{font-style:italic}
+
+/* Tactical borders & cards */
+.card, .defbox, .examples, .chip, .director, .btn, .profe-intro,
+#s2-mismo .s2-out, #s7-rag .s7-doc, #s8-receta .recipe, #transformer .recipe,
+#llm .llm-phrase, #llm .llm-done, #s1-que .ft-ex, #s10-ejemplo .pi-step,
+#s4-redactar .rd-col, #s6-comandero .wa{
+  border-color:#3B4058;
+}
+.card:hover{border-color:color-mix(in srgb, var(--accent) 55%, #3B4058)}
+.defbox .dl{background:#0B0D14;color:var(--accent);border-color:#3B4058}
+.examples .ex-foot{border-top-color:#272B3F}
+.director{background:#141724;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.director::before{border-color:#0B0D14;color:#0B0D14}
+.profe-ribbon{color:#0B0D14;border-bottom-color:#0B0D14}
+
+/* Crisp dark ink on neon EVA-accent filled controls */
+.chap .num,
+.btn:not(.ghost),
+.reto li .tag,
+#nlp .chip.is-active,
+#nlp .nlp-box,
+#tokens .tok .id,
+#embeddings .emap-eq .tk.on,
+#transformer .recipe li::before,
+#s1-prompt .s1-chips .chip.is-active,
+#s2-mismo .s2-tab.on,
+#s3-anatomia .s3-block.on,
+#s4-trucos .s4-tab.on,
+#s8-receta .recipe li::before,
+#s9-embed .s9-row .pick,
+#s10-chatbot .s10-msg.me,
+#s2-cuando .cu-scen .chip.on,
+#s3-dataset .ds-toggle button.on,
+#s4-adentro .lo-toggle button.on,
+#s4-adentro .lo-w.hot,
+#s4-adentro .qflow .ok,
+#s5-cuandono .no-flag .fix,
+#s5-cuandono .no-btn,
+#s6-evaluar .ev-btn,
+#s7-formas .fo-tabs button.on,
+#s8-antesdespues .ba-btn,
+#s10-ejemplo .pi-step.on,
+#s10-ejemplo .pi-step.on h4,
+#s10-ejemplo .pi-step.on p,
+#s10-ejemplo .pi-btn,
+#s2-portero .pt-m.sel,
+#s3-buscar .bs-b.sel,
+#s4-redactar .rd-col.bueno .hh,
+#s8-dataset .ds-tb.sel,
+#s8-dataset .ds-ej .tx mark,
+#s8-dataset .ds-in mark,
+#s9-tuyo .tu-b.sel,
+.foot .cta-colab{
+  color:#0B0D14 !important;
+  border-color:#0B0D14;
+}
+.btn.ghost{background:#141724;color:#F2F4F8;border-color:#3B4058}
+.btn:hover{box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+.chip{color:#F2F4F8;box-shadow:2px 2px 0 rgba(0,0,0,.45)}
+#s10-ejemplo .pi-step.on .pi-num{background:#0B0D14;color:var(--accent)}
+
+/* Inverted console panels (previously bg: --ink) */
+.reto{
+  background:#111422;color:#F2F4F8;
+  border:2px solid var(--accent);
+  box-shadow:0 8px 26px rgba(0,0,0,.55), 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.reto h3{color:var(--accent)}
+.reto li span.t{color:#E4E8F5}
+
+.foot{
+  background:#07090F;color:#F2F4F8;
+  border-top:2px solid #272B3F;
+}
+.foot h2{color:#F2F4F8}
+.foot p{color:#A6AEC8}
+.foot .mini{color:#7D86A3}
+.foot .cta-colab{background:var(--accent);box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+
+#hook .phone .top, #s10-chatbot .s10-top{
+  background:#1B2033;color:#F2F4F8;border-bottom:1.5px solid #3B4058;
+}
+#nlp .nlp-nums{
+  background:#0B0D14;color:#90EE90;border-color:#3B4058;
+}
+#s8-antesdespues .ba-fill.antes{background:#3B4058}
+#s8-antesdespues .ba-fill.despues{background:#90EE90}
+
+/* Inline highlight spans on dark */
+#s3-anatomia .s3-prompt .pill{
+  color:#F2F4F8;
+  background:color-mix(in srgb, var(--accent) 26%, #141724);
+  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+#s5-errores .s5-box .vague{
+  background:rgba(255,51,85,.22);color:#FFD6DC;
+  text-decoration:underline wavy #FF3355;
+}
+#s5-errores .s5-box.good .fix{
+  background:color-mix(in srgb, var(--accent) 24%, #141724);color:#F2F4F8;
+}
+#s6-alucina .s6-a.busted .made{
+  background:rgba(255,20,147,.24);color:#FFD6EC;
+  text-decoration:line-through solid #FF1493 2px;
+}
+#s7-rag .s7-toggle .knob{background:#F2F4F8}
+#s7-rag .s7-toggle.on .knob{background:#0B0D14}
+
+/* Clase 1 specific markers */
+#gptllama .vs-mark.good{color:#90EE90}
+#gptllama .vs-mark.bad{color:#FF3355}
+#gptllama .vs-card.closed::before{background:#3B4058;opacity:.55}
+
+/* Clase 4 WhatsApp simulator & dataset badges on dark */
+#s6-comandero .wa{background:#0D1019;border-color:#3B4058}
+#s6-comandero .wa-b.cli{background:#1B2033;color:#F2F4F8;border:1px solid #272B3F}
+#s6-comandero .wa-b.bot{background:#132A22;color:#E8FFF0;border:1px solid rgba(144,238,144,.45)}
+#s6-comandero .wa-b.hum{background:#2D1520;color:#FFD6DC;border:1px solid rgba(255,51,85,.5)}
+#s8-dataset .ds-ver.bien{color:#90EE90}
+#s8-dataset .ds-ver.mal{color:#FF3355}
+#s4-redactar .rd-col.malo .hh{background:#1D2235;color:#A6AEC8}
+</style>
+
 </body>
 </html>
